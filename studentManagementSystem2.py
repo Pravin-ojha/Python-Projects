@@ -6,7 +6,9 @@ while True:
     print("1. Add Student")
     print("2. View Students")
     print("3. Search Student")
-    print("4. Exit\n")
+    print("4. Delete Student Data")
+    print("5. Update Student Data")
+    print("6. Exit\n")
 
     choice = int(input("Enter your choice : "))
 
@@ -65,8 +67,44 @@ while True:
             print("Student not found!")
 
 
-#tata byby
+#delete student data
     elif choice == 4:
+        searchID = int(input("Enter student id :"))
+        found = False
+        for stu in students:
+            if stu['id'] == searchID:
+                students.remove(stu)
+                print("Student data removed successfully.")
+                found = True
+                break
+        if not found:
+            print("Student not found!")
+
+
+#update student detail
+    elif choice == 5:
+        searchID = int(input("Enter student id : "))
+        found = False
+        for stu in students:
+            if stu['id'] == searchID:
+                print("\nStudent Found!")
+                print("Enter new details !!")
+
+                stu['name'] = input("Enter new name : ")
+                stu["age"] = int(input("Enter new age : "))
+                stu["course"] = input("Enter new course : ")
+                stu['marks'] = float(input("Enter new marks : "))
+
+                print("\n== Student data updated successfully. ==")
+                found = True
+                break
+
+        if not found: 
+            print("Student not found!")
+
+
+#tata byby
+    elif choice == 6:
         print("Thanks for using Student Management System.")
         break
 
